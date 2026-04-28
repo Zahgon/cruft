@@ -10,10 +10,7 @@ except ImportError:  # pragma: no cover
     def example(*_args, **_kwargs):
         def decorator(f):
             @wraps(f)
-            def wrapper(*args, **kwargs):
-                return f(*args, **kwargs)
-
-            return wrapper
+            pass
 
         return decorator
 

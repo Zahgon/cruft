@@ -19,17 +19,7 @@ class AltTemporaryDirectory:
         return self.tmpdir.name
 
     def cleanup(self, cnt=0):
-        if self._extended_path:
-            name = str(Path(self.tmpdir.name) / self._directory)
-            if name in sys.path:
-                sys.path.remove(name)
-        if cnt >= 5:  # pragma: no cover
-            raise RuntimeError("Could not delete TemporaryDirectory!")
-        try:
-            self.tmpdir.cleanup()
-        except IOError:  # pragma: no cov_4_nix
-            sleep(1)
-            self.cleanup(cnt + 1)
+        pass
 
     def __exit__(self, exc, value, tb):
         self.cleanup()
